@@ -939,20 +939,23 @@
         function shareProductFacebook() {
             if (!activeProduct) return;
             const shareText = buildShareText(activeProduct);
-            copyToClipboardWithNotice(shareText, "භාණ්ඩයේ නම සහ මිල Copy විය! FB Post එකේ Photo එක තෝරා Paste කරන්න.");
-            window.open(`https://www.facebook.com/`, '_blank');
+            window.open('https://www.facebook.com/', '_blank');
+            copyToClipboardWithNotice(
+                shareText,
+                "භාණ්ඩයේ නම සහ මිල Copy විය! Facebook Post එකේ Photo එක තෝරා Paste කරන්න."
+            );
         }
 
         function shareProductMessenger() {
             if (!activeProduct) return;
-            copyToClipboardWithNotice(buildShareText(activeProduct), "භාණ්ඩයේ නම සහ මිල Copy විය! Messenger විවෘත වේ.");
-            window.open(`https://www.facebook.com/messages/t/`, '_blank');
+            window.open('https://www.facebook.com/messages/t/', '_blank');
+            copyToClipboardWithNotice(buildShareText(activeProduct), "භාණ්ඩයේ නම සහ මිල Copy විය! Messenger හි Paste කරන්න.");
         }
 
         function shareProductInstagram() {
             if (!activeProduct) return;
-            copyToClipboardWithNotice(buildShareText(activeProduct), "භාණ්ඩයේ නම සහ මිල Copy විය! Instagram හි Paste කර Share කරන්න.");
-            window.open(`https://www.instagram.com/`, '_blank');
+            window.open('https://www.instagram.com/', '_blank');
+            copyToClipboardWithNotice(buildShareText(activeProduct), "භාණ්ඩයේ නම සහ මිල Copy විය! Instagram හි Paste කරන්න.");
         }
 
         function shareProductTelegram() {
