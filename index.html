@@ -916,7 +916,7 @@
         }
 
         function buildShareText(product) {
-            return `[Anythingbestprice.lk] ${product.name} - රු. ${product.price.toLocaleString()} (${product.delivery}) | WhatsApp COD: 074 033 8082 | ${window.location.href}`;
+            return `${product.name} - රු. ${product.price.toLocaleString()}`;
         }
 
         function copyToClipboardWithNotice(text, noticeMsg) {
@@ -938,37 +938,36 @@
 
         function shareProductFacebook() {
             if (!activeProduct) return;
-            const url = encodeURIComponent(window.location.href);
-            const quote = encodeURIComponent(`[Anythingbestprice.lk] ${activeProduct.name} - රු. ${activeProduct.price.toLocaleString()}`);
-            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${quote}`, '_blank');
+            const shareText = buildShareText(activeProduct);
+            copyToClipboardWithNotice(shareText, "භාණ්ඩයේ නම සහ මිල Copy විය! FB Post එකේ Photo එක තෝරා Paste කරන්න.");
+            window.open(`https://www.facebook.com/`, '_blank');
         }
 
         function shareProductMessenger() {
             if (!activeProduct) return;
-            copyToClipboardWithNotice(buildShareText(activeProduct), "භාණ්ඩ විස්තරය Copy විය! Messenger විවෘත වේ.");
+            copyToClipboardWithNotice(buildShareText(activeProduct), "භාණ්ඩයේ නම සහ මිල Copy විය! Messenger විවෘත වේ.");
             window.open(`https://www.facebook.com/messages/t/`, '_blank');
         }
 
         function shareProductInstagram() {
             if (!activeProduct) return;
-            copyToClipboardWithNotice(buildShareText(activeProduct), "භාණ්ඩ විස්තරය Copy විය! Instagram හි Paste කර Share කරන්න.");
+            copyToClipboardWithNotice(buildShareText(activeProduct), "භාණ්ඩයේ නම සහ මිල Copy විය! Instagram හි Paste කර Share කරන්න.");
             window.open(`https://www.instagram.com/`, '_blank');
         }
 
         function shareProductTelegram() {
             if (!activeProduct) return;
-            const url = encodeURIComponent(window.location.href);
-            const text = encodeURIComponent(`[Anythingbestprice.lk] ${activeProduct.name} - රු. ${activeProduct.price.toLocaleString()} | WhatsApp: 074 033 8082`);
-            window.open(`https://t.me/share/url?url=${url}&text=${text}`, '_blank');
+            window.open(`https://t.me/share/url?url=&text=${encodeURIComponent(buildShareText(activeProduct))}`, '_blank');
         }
 
         function copyProductShareInfo() {
             if (!activeProduct) return;
-            copyToClipboardWithNotice(buildShareText(activeProduct), "භාණ්ඩයේ විස්තර (Info + Link) Copy විය!");
+            copyToClipboardWithNotice(buildShareText(activeProduct), "භාණ්ඩයේ නම සහ මිල Copy විය!");
         }
 
         function copyProductLinkOnly() {
-            copyToClipboardWithNotice(window.location.href, "Website Link එක Copy විය!");
+            if (!activeProduct) return;
+            copyToClipboardWithNotice(buildShareText(activeProduct), "භාණ්ඩයේ නම සහ මිල Copy විය!");
         }
 
         function shareProductSMS() {
@@ -979,9 +978,7 @@
         function shareProductMore() {
             if (!activeProduct) return;
             const shareData = {
-                title: `${activeProduct.name} | Anythingbestprice.lk`,
-                text: buildShareText(activeProduct),
-                url: window.location.href
+                text: buildShareText(activeProduct)
             };
             if (navigator.share) {
                 navigator.share(shareData).catch(() => {});
