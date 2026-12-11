@@ -522,9 +522,12 @@
     </footer>
 
     <script>
+        const SITE_BASE_URL = "https://anythingtobestprice-hub.github.io/anythingbestprice";
+
         const products = [
             {
                 id: 1,
+                url: "product-1.html",
                 name: "YG300 Mini Projector",
                 category: "tools",
                 price: 5650,
@@ -534,6 +537,7 @@
             },
             {
                 id: 2,
+                url: "product-2.html",
                 name: "10 Pcs Makeup Brush With Pouch",
                 category: "beauty",
                 price: 1600,
@@ -543,6 +547,7 @@
             },
             {
                 id: 3,
+                url: "product-3.html",
                 name: "Crystal Hair Remover",
                 category: "beauty",
                 price: 1160,
@@ -552,6 +557,7 @@
             },
             {
                 id: 4,
+                url: "product-4.html",
                 name: "5 Pcs Travel Makeup Brush With Mirror",
                 category: "beauty",
                 price: 1450,
@@ -561,6 +567,7 @@
             },
             {
                 id: 5,
+                url: "product-5.html",
                 name: "Solar Street Lamp",
                 category: "tools",
                 price: 2200,
@@ -570,6 +577,7 @@
             },
             {
                 id: 6,
+                url: "product-6.html",
                 name: "Baby Shower Cap",
                 category: "toys",
                 price: 1130,
@@ -579,6 +587,7 @@
             },
             {
                 id: 7,
+                url: "product-7.html",
                 name: "Electric Wax Warmer",
                 category: "beauty",
                 price: 1900,
@@ -915,8 +924,12 @@
             }
         }
 
+        function getProductPageUrl(product) {
+            return `${SITE_BASE_URL}/${product.url || `product-${product.id}.html`}`;
+        }
+
         function buildShareText(product) {
-            return `${product.name} - රු. ${product.price.toLocaleString()}`;
+            return `${product.name} - රු. ${product.price.toLocaleString()} | ${getProductPageUrl(product)}`;
         }
 
         function copyToClipboardWithNotice(text, noticeMsg) {
@@ -938,39 +951,38 @@
 
         function shareProductFacebook() {
             if (!activeProduct) return;
-            const shareText = buildShareText(activeProduct);
-            window.open('https://www.facebook.com/', '_blank');
-            copyToClipboardWithNotice(
-                shareText,
-                "භාණ්ඩයේ නම සහ මිල Copy විය! Facebook Post එකේ Photo එක තෝරා Paste කරන්න."
-            );
+            const shareUrl = getProductPageUrl(activeProduct);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`, '_blank');
         }
 
         function shareProductMessenger() {
             if (!activeProduct) return;
-            window.open('https://www.facebook.com/messages/t/', '_blank');
-            copyToClipboardWithNotice(buildShareText(activeProduct), "භාණ්ඩයේ නම සහ මිල Copy විය! Messenger හි Paste කරන්න.");
+            const shareUrl = getProductPageUrl(activeProduct);
+            copyToClipboardWithNotice(buildShareText(activeProduct), "Link සහ විස්තර Copy විය! Messenger හි Paste කරන්න.");
+            window.open(`https://www.facebook.com/messages/t/`, '_blank');
         }
 
         function shareProductInstagram() {
             if (!activeProduct) return;
+            copyToClipboardWithNotice(buildShareText(activeProduct), "Link සහ විස්තර Copy විය! Instagram හි Paste කරන්න.");
             window.open('https://www.instagram.com/', '_blank');
-            copyToClipboardWithNotice(buildShareText(activeProduct), "භාණ්ඩයේ නම සහ මිල Copy විය! Instagram හි Paste කරන්න.");
         }
 
         function shareProductTelegram() {
             if (!activeProduct) return;
-            window.open(`https://t.me/share/url?url=&text=${encodeURIComponent(buildShareText(activeProduct))}`, '_blank');
+            const shareUrl = getProductPageUrl(activeProduct);
+            const text = `${activeProduct.name} - රු. ${activeProduct.price.toLocaleString()}`;
+            window.open(`https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(text)}`, '_blank');
         }
 
         function copyProductShareInfo() {
             if (!activeProduct) return;
-            copyToClipboardWithNotice(buildShareText(activeProduct), "භාණ්ඩයේ නම සහ මිල Copy විය!");
+            copyToClipboardWithNotice(buildShareText(activeProduct), "භාණ්ඩයේ විස්තර සහ Link එක Copy විය!");
         }
 
         function copyProductLinkOnly() {
             if (!activeProduct) return;
-            copyToClipboardWithNotice(buildShareText(activeProduct), "භාණ්ඩයේ නම සහ මිල Copy විය!");
+            copyToClipboardWithNotice(getProductPageUrl(activeProduct), "Product Link එක Copy විය!");
         }
 
         function shareProductSMS() {
@@ -981,7 +993,9 @@
         function shareProductMore() {
             if (!activeProduct) return;
             const shareData = {
-                text: buildShareText(activeProduct)
+                title: activeProduct.name,
+                text: `${activeProduct.name} - රු. ${activeProduct.price.toLocaleString()}`,
+                url: getProductPageUrl(activeProduct)
             };
             if (navigator.share) {
                 navigator.share(shareData).catch(() => {});
